@@ -15,7 +15,7 @@ class FirstWalker(Node):
     def walk_forward(self):
         desired_velocity = Twist()
         desired_velocity.linear.x = 0.2  # Forward with 0.2 m/s
-
+        desired_velocity.angular.z = 0.2
         for _ in range(30):  # Stop for a brief moment
             self.publisher.publish(desired_velocity)
             self.rate.sleep()
@@ -47,7 +47,7 @@ def main():
     try:
         while rclpy.ok():
             first_walker.walk_forward()
-            first_walker.walk_backward()
+            # first_walker.walk_backward()
     except ROSInterruptException:
         pass
 
